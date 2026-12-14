@@ -7,11 +7,12 @@
 <div align="center">
 
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
-[![Gradio](https://img.shields.io/badge/Gradio-4.40.0-orange)](https://gradio.app/)
+[![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
+[![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
 [![Version](https://img.shields.io/badge/Version-0.3.0-brightgreen)](https://github.com/eduardoabreu81/anima-reference-forge-neo)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 
-> **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)**
+> **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) and [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)**
 
 </div>
 
@@ -113,13 +114,13 @@ The extension also runs on **[reForge](https://github.com/Panchovix/stable-diffu
 - **Both methods** - Ref Adapter and Role Ref KV, switched on by their LoRA tag as on Forge Neo, with the same settings and reference guidance
 - **The picture** goes in the extension's own **Anima Reference** accordion (reForge has no ImageStitch, and its Reference images field does not show for Anima)
 - **Hires fix** gets an exact-size reference too
-- On reForge the adapters run on Anima models of the depth they were trained on (28 blocks): reForge has no block mapping for the 2.9B models
+- **Anima 2.9B** - the adapters, trained on 28 blocks, are spread over the deeper models with Forge Neo's block mapping, which the extension brings along (reForge has none)
 
 ---
 
 ## 📦 Installation
 
-1. Open Forge Neo WebUI
+1. Open Forge Neo or reForge
 2. Go to **Extensions** → **Install from URL**
 3. Paste: `https://github.com/eduardoabreu81/anima-reference-forge-neo`
 4. Click **Install** and restart the WebUI

@@ -126,14 +126,27 @@ def is_anima(sd_model) -> bool:
         return False
 
 
+# Forge Neo's Anima block mappings (backend/nn/anima.py, BLOCK_MAPPINGS): for a model deeper than the adapter's, the
+# trained block each of its blocks reads. reForge has none, so the extension carries the same table, and an adapter
+# trained on Anima base (28 blocks) runs on the 2.9B models as it does on Forge Neo.
+BLOCK_MAPPINGS = {
+    (28, 40): [0, 1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 7, 8, 9, 9, 10, 11, 11, 12, 13, 14, 14, 15, 16, 16, 17, 18, 18, 19, 20, 20, 21, 22, 22, 23, 24, 24, 25, 26, 27],
+    (28, 52): [0, 1, 1, 1, 2, 3, 3, 3, 4, 5, 5, 5, 6, 7, 7, 7, 8, 9, 9, 9, 10, 11, 11, 11, 12, 13, 14, 14, 14, 15, 16, 16, 16, 17, 18, 18, 18, 19, 20, 20, 20, 21, 22, 22, 22, 23, 24, 24, 24, 25, 26, 27],
+    (40, 52): [0, 1, 2, 2, 3, 4, 5, 5, 6, 7, 8, 8, 9, 10, 11, 11, 12, 13, 14, 14, 15, 16, 17, 17, 18, 19, 20, 20, 21, 22, 23, 23, 24, 25, 26, 26, 27, 28, 29, 29, 30, 31, 32, 32, 33, 34, 35, 35, 36, 37, 38, 39],
+}
+
+
 def prepare(sd_model, adapter: Adapter) -> str | None:
-    """Hooks the adapter into the loaded Anima; returns why it cannot run there, or None.
-    reForge has no block mapping for the deeper Anima models, so an adapter only runs on the depth it was trained on."""
+    """Hooks the adapter into the loaded Anima; returns why it cannot run there, or None."""
     dm = diffusion_model(sd_model)
+    blocks = len(getattr(dm, "blocks", ()))
     try:
-        adapter.install(dm, {})
+        adapter.install(dm, BLOCK_MAPPINGS)
     except ValueError as e:
         return str(e)
+    if adapter.blocks and blocks != adapter.blocks and blocks not in adapter.announced:
+        adapter.announced.add(blocks)
+        print(f"{TAG} {adapter.name} was trained for {adapter.blocks} blocks; spreading it over this model's {blocks} blocks, with Forge Neo's block mapping")
     return None
 
 
