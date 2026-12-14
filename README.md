@@ -9,7 +9,7 @@
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
 [![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
-[![Version](https://img.shields.io/badge/Version-0.3.0-brightgreen)](https://github.com/eduardoabreu81/anima-reference-forge-neo)
+[![Version](https://img.shields.io/badge/Version-0.4.0-brightgreen)](https://github.com/eduardoabreu81/anima-reference-forge-neo)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 
 > **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) and [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)**
@@ -43,12 +43,11 @@ Two community methods, each with its authors' own weights and math, switched on 
 
 ## 🆕 What's New
 
-### v0.3.0 - Runs On reForge
+### v0.4.0 - Anima 2.9B On reForge
 
-- **Runs on reForge** - the same install now also works on [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) (Panchovix, Gradio 6), which loads Anima on ComfyUI's code; the extension adds only what reForge lacks and changes no reForge file
-- **Both methods there** - Ref Adapter and Role Ref KV, switched on by their LoRA tag with the same settings; at CFG 1 the reference guidance runs as 1, as on Forge Neo
-- **Reference picture on reForge** - in the extension's own Anima Reference accordion (reForge has no ImageStitch); hires fix gets an exact-size reference too
-- **Forge Neo unchanged** - the same pictures as v0.2.0, pixel for pixel
+- **Anima 2.9B models on reForge** - Ref Adapter and Role Ref KV, trained on 28 blocks, now run on the deeper 2.9B models there too, spread over their blocks with Forge Neo's own block mapping
+- **No "not verified" notice on reForge** - reForge lists the extension among its verified third-party scripts, so the "is not verified with third-party scripts" notice it writes on every generation of other families no longer names it
+- **Forge Neo unchanged** - the same pictures as v0.3.0, pixel for pixel
 
 Full version history: [Changelog](https://github.com/eduardoabreu81/anima-reference-forge-neo/wiki/Changelog) on the wiki.
 
