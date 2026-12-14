@@ -29,6 +29,7 @@ Two community methods, each with its authors' own weights and math, switched on 
 - [What's New](#-whats-new)
 - [Examples](#%EF%B8%8F-examples)
 - [Features](#-features)
+- [reForge](#-reforge)
 - [Installation](#-installation)
 - [How to Use](#%EF%B8%8F-how-to-use)
 - [Recommended Settings](#%EF%B8%8F-recommended-settings)
@@ -100,6 +101,17 @@ Every picture: an Anima turbo checkpoint (`anima_aesthetic_turbo_v11`), Euler, S
 - Checks your Forge Neo at startup and stays disabled if something it needs is missing
 - The methods' tags never load as ordinary LoRAs: their weights run only inside the reference passes, and never in other generations
 - Other models are not affected
+
+---
+
+## 🔁 reForge
+
+The extension also runs on **[reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)** (Panchovix, Gradio 6), which loads Anima itself on ComfyUI's code. There the extension adds only what reForge lacks, without changing any reForge file:
+
+- **Both methods** - Ref Adapter and Role Ref KV, switched on by their LoRA tag as on Forge Neo, with the same settings and reference guidance
+- **The picture** goes in the extension's own **Anima Reference** accordion (reForge has no ImageStitch, and its Reference images field does not show for Anima)
+- **Hires fix** gets an exact-size reference too
+- On reForge the adapters run on Anima models of the depth they were trained on (28 blocks): reForge has no block mapping for the 2.9B models
 
 ---
 

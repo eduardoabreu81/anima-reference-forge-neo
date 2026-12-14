@@ -69,10 +69,12 @@ def run_dit(dm, frames: torch.Tensor, timesteps_B_T: torch.Tensor, rope: torch.T
     x_emb, _, extra = dm.prepare_embedded_sequence(frames, padding_mask=None)
     t_emb, adaln = dm.t_embedder[1](dm.t_embedder[0](timesteps_B_T).to(x_emb.dtype))
     t_emb = dm.t_embedding_norm(t_emb)
+    transformer_options = dict(transformer_options or {})  # block_index below must not leak into the caller's dict
     kwargs = {"rope_emb_L_1_1_D": rope.unsqueeze(1).unsqueeze(0), "adaln_lora_B_T_3D": adaln, "extra_per_block_pos_emb": extra, "transformer_options": transformer_options}
     if x_emb.dtype == torch.float16:
         x_emb = x_emb.float()  # residual stream in fp32, as Anima.forward does for fp16
-    for block in dm.blocks:
+    for block_index, block in enumerate(dm.blocks):
+        transformer_options["block_index"] = block_index  # as ComfyUI's MiniTrainDIT._forward, for other patches
         x_emb = block(x_emb, t_emb, context, **kwargs)
     if not final:
         return None

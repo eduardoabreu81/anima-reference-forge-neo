@@ -56,7 +56,15 @@ class RefForwardTest(unittest.TestCase):
         call = self.dm.blocks[0].calls[-1]
         self.assertEqual(call["x"], (2, 2, 4, 3, 24))  # two frames of 4x3 patches, batch 2 (the reference expanded)
         self.assertEqual(call["rope"][:3], (1, 2 * 4 * 3, 1))  # rope_emb_L_1_1_D as Anima.forward builds it
-        self.assertEqual(call["options"], {"k": 1})
+        # the options pass through, plus ComfyUI's block_index (one dict for all blocks, as in MiniTrainDIT._forward)
+        self.assertEqual({k: v for k, v in call["options"].items() if k != "block_index"}, {"k": 1})
+        self.assertIn("block_index", call["options"])
+
+    def test_caller_options_are_not_changed(self):
+        x, ref, options = torch.randn(2, 4, 1, 8, 6), torch.randn(1, 4, 1, 8, 6), {"k": 1}
+        with torch.no_grad():
+            forward.ref_forward(self.dm, x, torch.full((2,), 600.0), self.context, [ref], 1.0, options)
+        self.assertEqual(options, {"k": 1})
 
     def test_reference_frame_is_clean(self):
         x, ref = torch.randn(2, 4, 1, 8, 6), torch.randn(1, 4, 1, 8, 6)
