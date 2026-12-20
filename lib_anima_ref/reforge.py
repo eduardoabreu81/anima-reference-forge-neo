@@ -16,7 +16,6 @@ from lib_anima_ref.adapter import Adapter
 from lib_anima_ref.patches import OPTION_KEY, TAG, RefAdapterReference, RoleRefKVReference, preserve_memory, without_reference
 
 WRAPPER_KEY = "anima_ref"
-SCRIPT_TITLE = "Anima Reference"  # the title of the extension's script, as reForge lists it
 REQUIRED = {
     "comfy.ldm.cosmos.predict2": ("MiniTrainDIT", "Attention"),
     "comfy.ldm.anima.model": ("Anima",),
@@ -77,23 +76,8 @@ def report(problems: list[str]):
         print(f"    - {problem}")
 
 
-def mark_verified() -> None:
-    """Puts the extension's script in reForge's list of verified third-party scripts, for every family: it acts on
-    Anima only and does nothing on the others, so reForge's "not verified with third-party scripts" notice, written
-    on every generation of a family reForge has not verified, need not name it."""
-    try:
-        from modules_forge import feature_gate
-    except Exception:
-        return
-    entries = tuple(getattr(feature_gate, "VERIFIED_THIRD_PARTY", None) or ())
-    pattern = SCRIPT_TITLE.lower()
-    if all(entry[0] != pattern for entry in entries):
-        feature_gate.VERIFIED_THIRD_PARTY = entries + ((pattern, "*"),)
-
-
 def apply():
     """Role Ref KV: comfy's cosmos self-attention reads or adds the reference cache when the options carry one."""
-    mark_verified()
     from comfy.ldm.cosmos.predict2 import Attention
 
     if getattr(Attention, "_anima_ref_original", None) is None:

@@ -46,7 +46,6 @@ Two community methods, each with its authors' own weights and math, switched on 
 ### v0.4.0 - Anima 2.9B On reForge
 
 - **Anima 2.9B models on reForge** - Ref Adapter and Role Ref KV, trained on 28 blocks, now run on the deeper 2.9B models there too, spread over their blocks with Forge Neo's own block mapping
-- **No "not verified" notice on reForge** - reForge lists the extension among its verified third-party scripts, so the "is not verified with third-party scripts" notice it writes on every generation of other families no longer names it
 - **Forge Neo unchanged** - the same pictures as v0.3.0, pixel for pixel
 
 Full version history: [Changelog](https://github.com/eduardoabreu81/anima-reference-forge-neo/wiki/Changelog) on the wiki.
